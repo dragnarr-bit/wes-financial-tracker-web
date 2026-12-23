@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><defs>
+  <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#9df0d0"/><stop offset=".48" stop-color="#50b7ad"/><stop offset="1" stop-color="#4488b9"/></linearGradient>
+  <linearGradient id="bill" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffe280"/><stop offset=".48" stop-color="#ffb34e"/><stop offset="1" stop-color="#f36d58"/></linearGradient>
+  <linearGradient id="feather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#28545b"/><stop offset="1" stop-color="#122d3c"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".72"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
+</defs><rect x="2" y="2" width="252" height="252" rx="55" fill="url(#tile)"/><rect x="3" y="3" width="250" height="250" rx="54" fill="none" stroke="url(#rim)" stroke-width="2"/>
+<path d="M44 193 C32 161 37 116 62 86 C82 61 110 57 135 69 C153 78 164 98 163 122 C163 146 151 160 156 179 L179 213 C145 226 85 230 47 205 Z" fill="#153744"/>
+<path d="M75 116 C92 131 118 137 145 126 C141 149 128 169 108 182 C93 172 81 154 77 138 Z" fill="#fff0ce"/>
+<path d="M47 168 C63 160 83 163 105 181 C119 191 130 200 145 204 C116 215 78 215 49 201 Z" fill="url(#feather)"/>
+<path d="M52 178 C68 175 83 181 98 193 C80 188 66 187 52 190 Z" fill="#4a8b8b"/>
+<path d="M133 73 C161 61 195 66 220 84 C233 93 241 103 242 112 C243 120 237 125 227 129 C203 139 168 140 141 127 C148 108 146 90 133 73 Z" fill="#153744"/>
+<path d="M139 76 C167 66 196 72 219 89 C229 97 235 104 238 111 C212 103 180 104 148 115 C150 99 146 86 139 76 Z" fill="url(#bill)"/>
+<path d="M148 119 C178 108 209 108 238 114 C233 125 209 133 186 134 C170 134 156 131 146 126 Z" fill="#f27759"/>
+<path d="M211 81 C226 90 237 102 240 112 L222 108 C221 99 217 90 211 81 Z" fill="#284451"/>
+<circle cx="112" cy="96" r="17" fill="#72cfc1"/><circle cx="112" cy="96" r="12" fill="#fff1d0"/><circle cx="115" cy="96" r="7.5" fill="#153744"/><circle cx="117.5" cy="93" r="2.6" fill="#fff"/></svg>

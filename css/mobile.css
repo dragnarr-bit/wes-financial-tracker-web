@@ -1,0 +1,102 @@
+/* Responsive dashboard layout */
+.mobile-category-order{display:none}
+@media (min-width:768px) and (max-width:1023px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .app{padding-inline:1.25rem}
+}
+@media (max-width:767px){
+  .app{width:100%;max-width:100%;padding:1rem max(1rem,env(safe-area-inset-right)) max(2rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left))}
+  .app *{min-width:0}
+  .top{flex-direction:column;align-items:stretch;gap:.75rem;margin-bottom:1.5rem;padding:.875rem;border-radius:1.25rem}
+  .topright,.file-actions{width:100%;display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:.5rem}
+  .file-actions{flex:1 1 100%}
+  .file-actions .file-btn{flex:1 1 auto}
+  .intro{display:flex;flex-direction:column;align-items:stretch;gap:.875rem;margin-bottom:1rem}
+  .intro h1{font-size:clamp(1.75rem,7vw,2.25rem);overflow-wrap:anywhere}
+  .month{width:100%;max-width:100%;padding:.25rem;gap:.25rem}
+  .month input{width:100%;font-size:1rem}
+  .cards,.charts,.layout,.rightcol,.management-panels,.formgrid{grid-template-columns:minmax(0,1fr);gap:.75rem}
+  .cards,.charts,.layout{margin-bottom:1rem}
+  .card{padding:1rem 1.125rem}
+  .card-value{font-size:clamp(1.5rem,6vw,2rem);overflow-wrap:anywhere}
+  .card-sub,.manage-meta,.txmeta,.panel-head p,.rowfoot,.bill-status{font-size:.875rem;overflow-wrap:anywhere}
+  .panel-head,.quicktop{flex-wrap:wrap;gap:.75rem}
+  .panel-head,.quick{padding:1rem}
+  .budget-list{padding-inline:1rem}
+  .rowtop,.manage-item,.tx{flex-wrap:wrap;gap:.625rem}
+  .cat,.manage-main,.txleft{flex:1 1 100%;overflow-wrap:anywhere}
+  .rowamount,.txamt{white-space:normal;overflow-wrap:anywhere}
+  .category-actions,.manage-actions,.tx-actions,.plan-actions{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.5rem;margin:0}
+  .category-actions,.manage-actions,.tx-actions{width:100%}
+  .drag-handle{display:none}
+  .mobile-category-order{display:flex;gap:.5rem}
+  .mobile-category-order button:disabled{opacity:.4}
+  .formgrid .field,.field.full{grid-column:1/-1}
+  .field input,.field select,.limit-input,.goal-contribution-fields input,.month input{font-size:1rem;min-height:44px}
+  .file-btn,.add,.small-btn,.category-action,.tx-action,.text-btn,.cancel-btn,.radio button,.month button,.modal-x{
+    min-height:44px;padding:.625rem .75rem;font-size:.875rem;line-height:1.25
+  }
+  .month button,.modal-x,.mobile-category-order button{min-width:44px}
+  .radio{gap:.5rem}
+  .radio button{flex:1}
+  .goal-contribution-fields,.limit-row{grid-template-columns:minmax(0,1fr);gap:.5rem}
+  .goal-contribution-fields .small-btn{width:100%}
+  .modal{align-items:end;padding:0}
+  .modal-card{width:100%;max-width:100%;max-height:calc(100vh - 1rem);max-height:calc(100dvh - 1rem);overflow-y:auto;overscroll-behavior:contain;border-radius:1.25rem 1.25rem 0 0;padding:1.125rem 1rem max(1.125rem,env(safe-area-inset-bottom))}
+  .modal-actions{flex-wrap:wrap;gap:.5rem}
+  .modal-actions button{flex:1 1 auto}
+  .chart-bars,.trend-chart{max-width:100%;overflow-x:auto}
+}
+@media (hover:none), (pointer:coarse){
+  .mobile-category-order{display:flex;gap:.5rem}
+  .mobile-category-order button{min-width:44px;min-height:44px}
+  .drag-handle{display:none}
+}
+@media (max-width:767px){
+  .trend-chart svg{min-height:0}
+  .trend-chart svg text{font-size:17px}
+}
+@media (max-width:767px){
+  .file-btn,.text-btn,.category-action,.tx-action{display:inline-flex;align-items:center;justify-content:center}
+}
+/* Compact phone dashboard */
+.mobile-panel-toggle{display:none}
+@media (max-width:767px){
+  .app{display:flex;flex-direction:column;align-items:stretch}
+  .app > .top{order:0;margin-bottom:.75rem}
+  .layout,.rightcol{display:contents}
+  .quick{order:1}
+  .intro{order:2}
+  .cards{order:3;grid-template-columns:repeat(2,minmax(0,1fr));gap:.625rem}
+  .alerts{order:4}
+  .layout > .panel{order:5}
+  .recent{order:6}
+  .charts{order:7}
+  .management-panels{order:8}
+  .footnote{order:9}
+  .quick,.layout > .panel,.recent{margin-bottom:.75rem}
+  .card{padding:.8rem;min-width:0}
+  .card-label{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem;font-size:.8rem}
+  .card-label .pill{font-size:.625rem}
+  .card-value{font-size:clamp(1.15rem,4.8vw,1.65rem);margin:.4rem 0 .2rem}
+  .card-sub{font-size:.75rem;line-height:1.35}
+  .card .meter{margin:.4rem 0}
+  .mobile-panel-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem .875rem;border:1px solid var(--liquid-edge,var(--line));border-radius:.75rem;background:var(--liquid-fill,var(--white));color:var(--ink);font:600 .875rem/1.2 system-ui,sans-serif;cursor:pointer;flex:none}
+  .quick .mobile-panel-toggle{background:var(--green);color:white;border-color:transparent}
+  .panel-head,.quicktop{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+  .panel-head > div:first-child,.quicktop > div:first-child{flex:1}
+  .mobile-collapsed > :not(.panel-head):not(.quicktop){display:none!important}
+  .mobile-collapsed .panel-actions,.mobile-collapsed .plan-actions,.mobile-collapsed .panel-head p{display:none}
+  .mobile-collapsed .panel-head,.mobile-collapsed .quicktop{padding:.75rem 1rem;margin:0}
+  .mobile-collapsed.quick{padding:0}
+}
+/* Mobile subtitles */
+@media (max-width:767px){
+  .intro > div > p,.panel-head p,.quicktop > div > div,.card-sub,.footnote{display:none}
+}
+/* Collapsed management actions */
+@media (max-width:767px){
+  .manage-panel.mobile-collapsed .panel-head > #addBill,
+  .manage-panel.mobile-collapsed .panel-head > #addGoal{display:none}
+}

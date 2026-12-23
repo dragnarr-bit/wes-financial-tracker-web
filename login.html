@@ -1,0 +1,106 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+
+<title>Wes — Login</title>
+
+<link rel="icon" href="assets/branding/wes-budget-favicon.png" type="image/png">
+<script src="js/login-theme.js?v=theme-sync-1"></script>
+<link rel="stylesheet" href="css/login.css?v=single-logo-2">
+
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="assets/branding/wes-app-180.png"></head>
+
+<body>
+
+<main class="shell">
+
+  <header class="top">
+    <div class="brand" aria-label="Wes">
+      <img src="assets/branding/wes-toucan-icon.png" alt="">
+      <img class="word word-light" src="assets/branding/wes-budget-wordmark.svg" alt="">
+      <img class="word word-dark" src="assets/branding/wes-budget-wordmark-light.svg" alt="">
+    </div>
+    <button type="button" class="theme-toggle" id="loginThemeToggle" aria-label="Switch color theme" aria-pressed="false"><span aria-hidden="true" class="theme-icon">☾</span><span class="theme-label">Dark mode</span></button>
+  </header>
+
+  <div class="layout">
+
+    <!-- INTRO SECTION -->
+    <section class="glass intro">
+
+      <div>
+        <div class="eyebrow">Wes personal finance</div>
+
+        <h1>Your budget, in one place.</h1>
+
+        <p>
+          Track spending, plan your month, and follow your savings goals.
+        </p>
+      </div>
+
+      
+
+    </section>
+
+
+    <!-- LOGIN SECTION -->
+    <section class="glass form-card" aria-labelledby="loginTitle">
+
+      <div class="eyebrow">Account access</div>
+
+      <h2 id="loginTitle">Welcome back</h2>
+
+      <p class="sub">Sign in to your Wes dashboard.</p>
+
+      <!--LOGIN_ERROR-->
+
+      <form action="login.php" method="POST">
+
+        <div class="field">
+
+          <label for="email">Email address</label>
+
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            value="<!--LOGIN_EMAIL-->"
+            autocomplete="username"
+            required
+          >
+
+        </div>
+
+        <div class="field">
+
+          <label for="password">Password</label>
+
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            required
+          >
+
+        </div>
+
+        <button type="submit" id="previewButton">
+          Sign in
+        </button>
+
+      </form>
+
+    </section>
+
+  </div>
+
+</main>
+
+</body>
+</html>
