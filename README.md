@@ -14,6 +14,14 @@ The default connection settings are in `database/config.php`. Update them if you
 
 Changes to transactions, categories, recurring bills, savings goals, contributions, and currency are saved automatically to MySQL. Browser storage keeps a local copy. If another window changes the database, syncing pauses and the app asks you to choose which copy to use when you reconnect.
 
+## Offline and installable app
+
+Wes is an installable Progressive Web App (PWA). Open the signed-in app while online once so the service worker can cache its dashboard shell, styles, scripts, and branding. After that, a supported browser can open the cached dashboard while offline. Use the browser's **Install app** or **Add to Home Screen** option to create an app shortcut.
+
+Offline budget edits are kept in this browser's local storage. When the network returns, Wes retries its MySQL connection and can sync those changes using the app's existing database conflict flow. Login and MySQL requests require a network connection; the service worker does not cache PHP or API responses. Receipt scanning uses an external OCR library and may require internet access.
+
+Service workers work on HTTPS (including the live site) and localhost. Opening `index.html` directly from a folder does not enable PWA or MySQL features.
+
 ## Budget storage
 
 Wes saves changes in browser storage and syncs them to MySQL when connected. Existing browser budgets can be selected during the first database connection.
@@ -24,6 +32,7 @@ Wes saves changes in browser storage and syncs them to MySQL when connected. Exi
 - `js/app.js` and `css/styles.css` — app behavior and styling
 - `database/` — connection settings, schema, and database operations
 - `api.php` and `setup.php` — database endpoint and setup page
+- `manifest.webmanifest`, `service-worker.js`, `js/pwa.js`, and `offline.html` — PWA install metadata, offline caching, registration, and fallback page
 - `assets/branding/` — toucan icon and wordmark
 - XLSX exports download through the browser.
 
@@ -50,7 +59,9 @@ Opening `index.html` directly uses browser storage. MySQL is available when the 
 - Category limits, spending charts, and budget warnings
 - Recurring bills and dated savings contributions
 - AED and PHP display conversion with a cached reference rate
-- Responsive phone layouts and light and dark themes
+- Responsive dashboard pages with a desktop sidebar and phone bottom navigation, plus light and dark themes
+- Installable PWA with a cached dashboard shell for offline use after a signed-in online visit
+- Receipt photo scanning in Quick Add, with in-browser OCR suggestions
 - XLSX exports for previous months
 
 ## Documentation

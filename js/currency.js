@@ -49,7 +49,15 @@
   function readInput(value,base,original){
     return original!==undefined&&Number(value)===inputValue(original,base)?Number(original):toBase(value,base);
   }
-  async function choose(currency,base){
+  async function ensureAvailableRate(){return ensureRate()}
+  function convert(value,from,to){
+    const amount=Number(value);
+    if(!Number.isFinite(amount)||!valid(from)||!valid(to))return null;
+    if(from===to)return amount;
+    if(!rate)return null;
+    const aed=from==='AED'?amount:amount/rate.value;
+    return to==='AED'?aed:aed*rate.value;
+  }  async function choose(currency,base){
     if(!valid(currency))return false;
     if(currency!==baseCurrency(base)&&!await ensureRate())return false;
     preferred=currency;write(preferenceKey,currency);return true;
@@ -72,5 +80,5 @@
       source.textContent=rate.source==='reference'?'ExchangeRateTool':'ExchangeRate-API';
     }
   }
-  window.WesCurrency={display,fromBase,toBase,inputValue,readInput,choose,prepare,note};
+  window.WesCurrency={display,fromBase,toBase,inputValue,readInput,convert,ensureAvailableRate,choose,prepare,note};
 })();
