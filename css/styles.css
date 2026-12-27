@@ -140,8 +140,7 @@ body{background-color:#d7e8ec;background-image:radial-gradient(ellipse at 9% 12%
 .brand .wordmark-dark,:root[data-theme="dark"] .brand .wordmark-light{display:none}
 :root[data-theme="dark"] .brand .wordmark-dark{display:block}
 /* Database status controls */
-#dbStatus[hidden],#dbSetupLink[hidden],#dbRecovery[hidden],#autoSaveFile[hidden],#fileStatus[hidden]{display:none!important}
-#dbSetupLink{text-decoration:none}
+#dbStatus[hidden],#dbRecovery[hidden],#autoSaveFile[hidden],#fileStatus[hidden]{display:none!important}
 
 /* Let Recent Activity fill the available dashboard space. */
 .recent{display:flex;flex-direction:column;min-width:0}

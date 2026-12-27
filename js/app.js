@@ -50,9 +50,9 @@ let editingCategoryName=null;function closeEditCategory(){const m=$('editCategor
 // MySQL sync is available when the app is served by Apache.
 const databaseMode=/^https?:$/.test(location.protocol), dbPendingKey='wes-db-pending-v1', dbKnownKey='wes-db-known-v1', dbRecoveryKey='wes-db-recovery-v1';
 let databaseConnected=false,databaseRevision=0,databaseQueue=Promise.resolve(),databaseSequence=0;
-function databaseStatus(text,setup=false){
+function databaseStatus(text){
   if(!databaseMode)return;
-  $('dbStatus').hidden=false;$('dbStatus').textContent=text;$('dbSetupLink').hidden=!setup;
+  $('dbStatus').hidden=false;$('dbStatus').textContent=text;
   $('dbRecovery').hidden=!localStorage.getItem(dbRecoveryKey);
 
 }
