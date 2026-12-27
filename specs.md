@@ -8,6 +8,7 @@ Wes is a personal budgeting web app for tracking income, spending, recurring bil
 
 - Select a month to review its activity.
 - Show income, spending, fixed expenses, and left to spend.
+- Scan a receipt image in the browser to suggest the total, date, and merchant text for Quick Add. Review the values before saving.
 - Calculate left to spend as income minus expenses minus savings contributions dated in the selected month.
 - Show spending by category and a six-month spending chart.
 - Add income and expenses with a date, category, amount, and description or income source.
@@ -34,10 +35,21 @@ Wes is a personal budgeting web app for tracking income, spending, recurring bil
 ## Interface
 
 - Provide light and dark themes with a shared browser preference.
-- Use responsive layouts, larger touch controls, and expandable sections on phones.
+- Use responsive layouts, larger touch controls, and pages for Overview, Plan, Activity, and Bills & Goals, with a desktop sidebar and phone bottom navigation.
 - Place Quick add near the top of the phone dashboard.
 - Show the greeting using the available first name.
 - Provide Wes branding and home-screen icons through the web app manifest.
+
+## Offline and installation
+
+- Use `manifest.webmanifest` to provide the app name, standalone display mode, launch route, and home-screen icons.
+- Register `service-worker.js` from the login and dashboard pages through `js/pwa.js`.
+- Precache the offline fallback page and core same-origin styles, scripts, and branding assets.
+- After the authenticated app is opened online, cache the static dashboard shell in a separate private browser cache. Do not cache authenticated PHP responses or `api.php` responses.
+- For an offline navigation, serve the cached dashboard shell only when the browser has a previously stored authenticated marker; otherwise show `offline.html`.
+- Keep offline budget changes in browser storage. On a browser `online` event, retry the existing MySQL connection and use the app's database conflict handling to reconcile changes.
+- Login and MySQL API operations require a network connection. Receipt OCR loads Tesseract from a CDN and may be unavailable offline.
+- Service workers require HTTPS or localhost; opening a local HTML file directly does not register the worker.
 
 ## Data and exports
 
@@ -59,7 +71,9 @@ Wes is a personal budgeting web app for tracking income, spending, recurring bil
 - `js/login-theme.js` — login theme preference
 - `assets/branding/` — Wes logos and icons
 - `database/` — database schema and budget data handling
-- `manifest.webmanifest` — web app name and icons
+- `manifest.webmanifest` — web app name, launch route, and icons
+- `service-worker.js` and `offline.html` — offline app shell and fallback
+- `js/pwa.js` — service worker registration
 
 ## Checks
 
