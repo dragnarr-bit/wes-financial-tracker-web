@@ -12,7 +12,7 @@ Live app: [wes.42web.io](https://wes.42web.io). It is intended for personal use.
 
 The default connection settings are in `database/config.php`. Update them if your local MySQL installation uses different settings. Setup creates the `wes_budget` database and its tables using `database/schema.sql`.
 
-Changes to transactions, categories, recurring bills, savings goals, contributions, and currency are saved automatically to MySQL. Browser storage keeps a local copy. If another window changes the database, syncing pauses and the app asks you to choose which copy to use when you reconnect.
+Changes to transactions, categories, recurring bills, savings goals, contributions, and currency preferences are saved automatically to MySQL. The selected display currency controls the amount you enter for expenses and income, and each amount field shows an AED or PHP indicator. Wes converts entries to the budget currency for storage. The currency preference is saved with your budget and restored when you sign in. Browser storage keeps a local copy. If another window changes the database, syncing pauses and the app asks you to choose which copy to use when you reconnect.
 
 ## Offline and installable app
 

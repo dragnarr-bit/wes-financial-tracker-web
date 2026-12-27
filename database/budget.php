@@ -7,7 +7,7 @@ function budgetRows(PDO $db, string $sql, array $params = []): array {
 function budgetRead(PDO $db, int $budgetId = 1): array {
     $db->beginTransaction();
     try {
-        $settings = budgetRows($db, 'SELECT currency, revision, initialized FROM wb_budgets WHERE id = ?', [$budgetId])[0] ?? false;
+        $settings = budgetRows($db, 'SELECT currency, display_currency, revision, initialized FROM wb_budgets WHERE id = ?', [$budgetId])[0] ?? false;
         if (!$settings) throw new RuntimeException('Database is not initialized.');
         if (!$settings['initialized']) {
             $db->commit();
@@ -35,7 +35,7 @@ function budgetRead(PDO $db, int $budgetId = 1): array {
             $goals[$goalIndex[$r['goal_id']]]['contributions'][] = $c;
         }
         $db->commit();
-        return ['revision'=>(int)$settings['revision'], 'state'=>['currency'=>$settings['currency'], 'categories'=>$categories, 'transactions'=>$transactions, 'recurringBills'=>$bills, 'savingsGoals'=>$goals]];
+        return ['revision'=>(int)$settings['revision'], 'state'=>['currency'=>$settings['currency'], 'displayCurrency'=>$settings['display_currency'], 'categories'=>$categories, 'transactions'=>$transactions, 'recurringBills'=>$bills, 'savingsGoals'=>$goals]];
     } catch (Throwable $e) {
         if ($db->inTransaction()) $db->rollBack();
         throw $e;
@@ -68,6 +68,8 @@ function budgetWrite(PDO $db, array $state, int $revision, int $budgetId = 1): i
     if (!isset($state['categories'], $state['transactions']) || !is_array($state['categories']) || !is_array($state['transactions'])) throw new InvalidArgumentException('Invalid budget.');
     $currency = $state['currency'] ?? 'AED';
     if (!in_array($currency, ['AED', 'PHP'], true)) throw new InvalidArgumentException('Invalid currency.');
+    $displayCurrency = $state['displayCurrency'] ?? $currency;
+    if (!in_array($displayCurrency, ['AED', 'PHP'], true)) throw new InvalidArgumentException('Invalid display currency.');
     $db->beginTransaction();
     try {
         $current = budgetRows($db, 'SELECT revision FROM wb_budgets WHERE id = ? FOR UPDATE', [$budgetId])[0] ?? false;
@@ -97,7 +99,7 @@ function budgetWrite(PDO $db, array $state, int $revision, int $budgetId = 1): i
             foreach (($g['contributions'] ?? []) as $c) $contribution->execute([$budgetId, budgetId($c['id'] ?? null), $id, budgetAmount($c['amount'] ?? 0), budgetDate($c['date'] ?? ''), budgetCreated($c['created'] ?? null)]);
         }
         $next = $revision + 1;
-        $db->prepare('UPDATE wb_budgets SET currency = ?, revision = ?, initialized = 1 WHERE id = ?')->execute([$currency, $next, $budgetId]);
+        $db->prepare('UPDATE wb_budgets SET currency = ?, display_currency = ?, revision = ?, initialized = 1 WHERE id = ?')->execute([$currency, $displayCurrency, $next, $budgetId]);
         $db->commit();
         return $next;
     } catch (Throwable $e) {

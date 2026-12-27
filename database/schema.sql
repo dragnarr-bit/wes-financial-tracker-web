@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS wb_budgets (
   user_id INT UNSIGNED NOT NULL,
   name VARCHAR(255) NOT NULL,
   currency VARCHAR(3) NOT NULL DEFAULT 'AED',
+  display_currency VARCHAR(3) NULL DEFAULT NULL,
   revision BIGINT UNSIGNED NOT NULL DEFAULT 0,
   initialized TINYINT NOT NULL DEFAULT 0,
   CONSTRAINT fk_wb_budget_user FOREIGN KEY (user_id) REFERENCES wb_users(id)

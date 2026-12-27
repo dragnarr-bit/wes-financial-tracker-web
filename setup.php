@@ -14,6 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         require_once __DIR__ . '/database/ownership-migration.php';
         migrateBudgetOwnership($db);
+        migrateBudgetDisplayCurrency($db);
         migrateUserEmail($db);
         migrateUserLogin($db);
         $success = true;

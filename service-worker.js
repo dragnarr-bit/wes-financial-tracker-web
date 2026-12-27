@@ -1,4 +1,4 @@
-const VERSION='wes-pwa-v1';
+const VERSION='wes-pwa-v2';
 const STATIC_CACHE=VERSION+'-static';
 const PRIVATE_CACHE=VERSION+'-offline-app';
 const BASE=new URL('./',self.registration.scope);

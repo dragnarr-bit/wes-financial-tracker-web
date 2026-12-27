@@ -80,5 +80,5 @@
       source.textContent=rate.source==='reference'?'ExchangeRateTool':'ExchangeRate-API';
     }
   }
-  window.WesCurrency={display,fromBase,toBase,inputValue,readInput,convert,ensureAvailableRate,choose,prepare,note};
+  window.WesCurrency={display,fromBase,toBase,inputValue,readInput,convert,ensureAvailableRate,choose,prepare,note,preference:()=>preferred};
 })();

@@ -26,11 +26,12 @@ Wes is a personal budgeting web app for tracking income, spending, recurring bil
 ## Currency
 
 - Support UAE dirhams (AED) and Philippine pesos (PHP).
-- Convert displayed amounts when the user changes the currency selector.
-- Keep saved amounts in their original stored currency and convert new entries back to that currency.
+- Convert displayed amounts and amount inputs when the user changes the currency selector; show an AED or PHP indicator inside each amount field.
+- Convert new entries from the selected display currency to the budget currency before saving; keep stored amounts in the budget currency.
+- Save the display currency with the user budget in MySQL and restore it after sign-in. Keep it separate from the budget currency used for stored amounts.
 - Request reference rates from ExchangeRate-API and cache the result.
 - Show the rate date and label the estimated fallback when the rate service is unavailable.
-- The display preference and cached rate are stored in the current browser.
+- Persist the selected display currency with the budget in MySQL and mirror it in browser storage; keep the cached exchange rate in the browser.
 
 ## Interface
 
