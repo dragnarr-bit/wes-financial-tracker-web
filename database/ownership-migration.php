@@ -62,3 +62,10 @@ function migrateUserLogin(PDO $db): void {
         $db->exec('ALTER TABLE wb_users ADD UNIQUE KEY uq_wb_users_email (email)');
     }
 }
+
+
+function migrateBudgetDisplayCurrency(PDO $db): void {
+    if (!ownershipColumnExists($db, 'wb_budgets', 'display_currency')) {
+        $db->exec('ALTER TABLE wb_budgets ADD COLUMN display_currency VARCHAR(3) NULL DEFAULT NULL AFTER currency');
+    }
+}
